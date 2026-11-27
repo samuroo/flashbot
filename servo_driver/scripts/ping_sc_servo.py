@@ -23,6 +23,7 @@ try:
     for position in [POSITION_1, POSITION_2]:
         print(f"Moving to {position}")
         result, error = servo.WritePos(SERVO_ID, position, 0, SPEED)
+        result, error = servo.WritePos(1, position, 0, SPEED)
 
         if result != COMM_SUCCESS or error != 0:
             raise RuntimeError(f"Servo error: {result}, {error}")
@@ -33,6 +34,7 @@ try:
         for position in [POSITION_1, POSITION_2]:
             print(f"Moving to {position}")
             result, error = servo.WritePos(SERVO_ID, position, 0, SPEED)
+            result, error = servo.WritePos(1, position, 0, SPEED)
 
             if result != COMM_SUCCESS or error != 0:
                 raise RuntimeError(f"Servo error: {result}, {error}")
