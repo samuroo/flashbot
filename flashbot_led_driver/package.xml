@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <package format="3">
-  <name>led_driver</name>
+  <name>flashbot_led_driver</name>
   <version>0.0.0</version>
   <description>MOSFET LED control using lgpio.</description>
   <maintainer email="flashbot-1@todo.todo">flashbot-1</maintainer>

@@ -1,12 +1,12 @@
 from setuptools import find_packages, setup
 
 setup(
-    name='led_driver',
+    name='flashbot_led_driver',
     version='0.0.0',
     packages=find_packages(exclude=['test']),
     data_files=[
-        ('share/ament_index/resource_index/packages', ['resource/led_driver']),
-        ('share/led_driver', ['package.xml']),
+        ('share/ament_index/resource_index/packages', ['resource/flashbot_led_driver']),
+        ('share/flashbot_led_driver', ['package.xml']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -14,5 +14,5 @@ setup(
     maintainer_email='flashbot-1@todo.todo',
     description='MOSFET LED control using lgpio.',
     license='Apache-2.0',
-    entry_points={'console_scripts': ['led_node = led_driver.led_node:main']},
+    entry_points={'console_scripts': ['led_node = flashbot_led_driver.led_node:main']},
 )

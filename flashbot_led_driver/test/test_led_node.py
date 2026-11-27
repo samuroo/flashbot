@@ -46,7 +46,7 @@ class TestLedNode(unittest.TestCase):
             'std_srvs': MagicMock(),
             'std_srvs.srv': SimpleNamespace(SetBool=object),
         }
-        path = Path(__file__).parents[1] / 'led_driver' / 'led_node.py'
+        path = Path(__file__).parents[1] / 'flashbot_led_driver' / 'led_node.py'
         spec = importlib.util.spec_from_file_location('led_node_under_test', path)
         self.module = importlib.util.module_from_spec(spec)
         with patch.dict('sys.modules', modules):

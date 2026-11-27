@@ -59,7 +59,7 @@ Optional launch arguments: `port:=5000` and `video_port:=8080`.
 
 ## LED
 
-`led_driver` runs `led_node`, controlling the MOSFET gate on **BCM GPIO 13
+`flashbot_led_driver` runs `led_node`, controlling the MOSFET gate on **BCM GPIO 13
 (physical pin 33)**. The LED is powered from the Pi's 5 V supply pin;
 GPIO 13 only controls the MOSFET gate. The MOSFET source connects to Pi ground.
 Keep the 330 ohm gate resistor and
@@ -72,9 +72,9 @@ Build and run on the Pi, outside the Python virtual environment:
 ```bash
 source /opt/ros/jazzy/setup.bash
 cd ~/flashbot_ws
-colcon build --symlink-install --packages-select led_driver
+colcon build --symlink-install --packages-select flashbot_led_driver
 source install/setup.bash
-ros2 run led_driver led_node
+ros2 run flashbot_led_driver led_node
 ```
 
 In another terminal, source ROS and the workspace, then control the LED:
@@ -95,7 +95,39 @@ fails, the node logs an error and keeps ON/OFF control available. Stop with
 
 Defaults to `/dev/gpiochip4` (RP1 on this Pi), which your user already has
 access to through `dialout`. If the RP1 controller number changes, use
-`ros2 run led_driver led_node --ros-args -p gpiochip:=0` with its actual number.
+`ros2 run flashbot_led_driver led_node --ros-args -p gpiochip:=0` with its actual number.
+
+## Limit switches
+
+`flashbot_limit_switch` publishes `std_msgs/msg/Bool` on `/LimitL` (left,
+**BCM GPIO 25, physical pin 22**) and `/LimitR` (right,
+**BCM GPIO 6, physical pin 31**). Wire each switch's **COM to Pi GND** and
+**NO to its GPIO**. Internal pull-ups keep released inputs high; pressing
+closes the contact to ground and publishes `true` (ON), releasing publishes
+`false` (OFF). Uses the existing `python3-lgpio` dependency.
+
+Both states publish every 20 ms (50 Hz); changes also print in the terminal.
+This first version has no debounce, so contact bounce may appear and pulses
+shorter than a polling interval may be missed. It only reports switch states.
+
+Build and test on the Pi outside the venv:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+cd ~/flashbot_ws
+colcon build --symlink-install --packages-select flashbot_limit_switch flashbot_led_driver flashbot_servo_driver
+source install/setup.bash
+ros2 launch flashbot_limit_switch limit_switch.launch.py
+```
+
+Press and release each switch and check its ON/OFF log. To inspect messages,
+run `ros2 topic echo /LimitL` and `ros2 topic echo /LimitR` in separate sourced
+terminals. Stop with Ctrl+C. Defaults to RP1 `/dev/gpiochip4`, like the LED
+node; override with `gpiochip:=0` if RP1 has that number on your Pi.
+
+The driver packages are now `flashbot_led_driver` and `flashbot_servo_driver`;
+use these names when building/running. Old install artifacts can still expose
+the previous names until the workspace is cleaned and rebuilt.
 
 ## Person Detection
 

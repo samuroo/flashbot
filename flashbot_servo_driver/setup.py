@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-package_name = 'servo_driver'
+package_name = 'flashbot_servo_driver'
 
 setup(
     name=package_name,
