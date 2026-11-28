@@ -6,8 +6,8 @@ PORT = "/dev/ttyACM0"
 BAUDRATE = 1000000
 SERVO_IDS = (2, 3)
 START_POSITIONS = (0, 2048)  # 0 and 180 degrees
-INIT_SPEED = 150
-WALK_SPEED = 300
+INIT_SPEED = 500
+WALK_SPEED = 1000
 ACC = 20
 
 port = PortHandler(PORT)
@@ -51,6 +51,7 @@ try:
     print("Starting: ID 2 -> 0 degrees, ID 3 -> 180 degrees")
     deadline = time.monotonic() + 30
     time.sleep(0.2)
+
     while True:
         ready = True
         for servo_id, target in zip(SERVO_IDS, START_POSITIONS):
@@ -74,8 +75,8 @@ try:
     for servo_id in SERVO_IDS:
         check(st.write1ByteTxRx(servo_id, 40, 1))
     check(st.WriteSpec(2, WALK_SPEED, ACC))
-    check(st.WriteSpec(3, -WALK_SPEED, ACC))
-    print("Walking: ID 2 positive, ID 3 negative. Ctrl+C to stop.")
+    check(st.WriteSpec(3, WALK_SPEED, ACC))
+    print("Walking. Ctrl+C to stop.")
 
     while True:
         for servo_id in SERVO_IDS:
